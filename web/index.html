@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Usage · en vivo</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="pulse" id="live-dot" title="Conexión en vivo"></span>
+      <h1>Uso de IA <span class="muted">· en vivo</span></h1>
+    </div>
+    <div class="top-right">
+      <span class="muted small" id="scan-status"></span>
+      <span class="muted small" id="clock"></span>
+    </div>
+  </header>
+
+  <section class="totals" id="totals"></section>
+
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <h2>Tokens por fuente</h2>
+      <div class="seg" id="range-seg">
+        <button data-range="24h" class="on">24 h</button>
+        <button data-range="7d">7 días</button>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="grid" id="cards"></section>
+
+  <footer class="muted small">
+    Datos leídos de los logs locales de cada CLI · nada sale de tu máquina ·
+    <a href="/api/summary" target="_blank">API</a>
+  </footer>
+
+  <template id="tpl-pending">
+    <article class="card pending">
+      <div class="card-head"><span class="logo"></span><h3></h3><span class="badge">Fase</span></div>
+      <p class="muted"></p>
+    </article>
+  </template>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
